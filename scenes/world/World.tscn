@@ -1,0 +1,43 @@
+[gd_scene load_steps=8 format=3 uid="uid://rij62brj6j14"]
+
+[ext_resource type="Script" uid="uid://6vpmpswavs8b" path="res://scenes/world/track_manager.gd" id="1_5qbjp"]
+[ext_resource type="Script" uid="uid://ckeot4tx7h4yw" path="res://scenes/world/player.gd" id="2_1oml7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qjesc"]
+
+[sub_resource type="Sky" id="Sky_5qbjp"]
+sky_material = SubResource("ProceduralSkyMaterial_qjesc")
+
+[sub_resource type="Environment" id="Environment_1oml7"]
+background_mode = 2
+sky = SubResource("Sky_5qbjp")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5qbjp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1oml7"]
+
+[node name="World" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1oml7")
+
+[node name="Track Manager" type="Node3D" parent="."]
+script = ExtResource("1_5qbjp")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_1oml7")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3102636, 4.166685)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71374846, 0)
+mesh = SubResource("CapsuleMesh_5qbjp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_1oml7")
+
+[node name="UI" type="CanvasLayer" parent="."]
